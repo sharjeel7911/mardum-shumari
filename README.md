@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🇵🇰 Pakistan Census Database
+# 🇵🇰 mardum shumari
 
 A relational database for storing and analyzing national census data, from provinces all the way down to individual citizens, built in **MySQL**.
 
@@ -15,7 +15,7 @@ A relational database for storing and analyzing national census data, from provi
 
 ## 📋 About
 
-**Pakistan Census Database** is a centralized, normalized database that stores national demographic, household, and geographic data. It follows a strict administrative chain (Province → Division → District → Tehsil → Union Council → Census Block → Structure → Household → Person) so every citizen can be traced back to a physical address and a census block.
+**mardum shumari** is a centralized, normalized database that stores national demographic, household, and geographic data. It follows a strict administrative chain (Province → Division → District → Tehsil → Union Council → Census Block → Structure → Household → Person) so every citizen can be traced back to a physical address and a census block.
 
 The schema covers housing quality, utilities (water, lighting, cooking fuel), citizen profiles (CNIC, literacy, income, employment), migration history, and the census field staff who collect all of it.
 
@@ -27,7 +27,7 @@ The schema covers housing quality, utilities (water, lighting, cooking fuel), ci
 
 Census data is only useful if it's clean, connected, and fast to query. A flat spreadsheet falls apart the moment you have millions of rows, duplicated district names, and people who moved houses. So we went the other way: break everything into small lookup tables, link them with proper foreign keys, and make the database enforce the rules instead of trusting whoever is typing.
 
-The goal was not just "make the tables work" but to build something a government planner could actually slice to answer real questions like *which districts have the most households?* or *what's the literacy-income picture for a given region?*
+The goal was not just "make the tables work" but to build something a government planner could actually slice to answer real questions like _which districts have the most households?_ or _what's the literacy-income picture for a given region?_
 
 ---
 
@@ -69,15 +69,15 @@ The goal was not just "make the tables work" but to build something a government
 
 ## 🗂️ Entity Overview
 
-| Group | Tables |
-| ----- | ------ |
-| **Geography** | `Province`, `Division`, `District`, `Tehsil`, `Union_Council`, `Union_Council_Classification`, `Census_Block` |
-| **Housing** | `Structure`, `Structure_Residential`, `Structure_Commercial`, `Structure_Institution`, `Structure_Type`, `Commercial_Sector_Type` |
-| **Utilities** | `Water_Source`, `Lighting_Source`, `Cooking_Fuel_Source`, `Washroom_Status`, `Kitchen_Status` |
-| **Households** | `Household`, `Household_Category`, `Residential_Status_Type`, `Census_Cycle` |
-| **Citizens** | `Person`, `Person_Disability`, `Migration_History` |
-| **Lookups** | `Biological_Sex`, `Religion`, `Mother_Tongue`, `Marital_Status`, `Education_Level`, `Employment_Status`, `Occupation`, `Industry`, `Relationship_Type`, `Nationality`, `Disability_Type` |
-| **Field Staff** | `Census_Staff` |
+| Group           | Tables                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Geography**   | `Province`, `Division`, `District`, `Tehsil`, `Union_Council`, `Union_Council_Classification`, `Census_Block`                                                                            |
+| **Housing**     | `Structure`, `Structure_Residential`, `Structure_Commercial`, `Structure_Institution`, `Structure_Type`, `Commercial_Sector_Type`                                                        |
+| **Utilities**   | `Water_Source`, `Lighting_Source`, `Cooking_Fuel_Source`, `Washroom_Status`, `Kitchen_Status`                                                                                            |
+| **Households**  | `Household`, `Household_Category`, `Residential_Status_Type`, `Census_Cycle`                                                                                                             |
+| **Citizens**    | `Person`, `Person_Disability`, `Migration_History`                                                                                                                                       |
+| **Lookups**     | `Biological_Sex`, `Religion`, `Mother_Tongue`, `Marital_Status`, `Education_Level`, `Employment_Status`, `Occupation`, `Industry`, `Relationship_Type`, `Nationality`, `Disability_Type` |
+| **Field Staff** | `Census_Staff`                                                                                                                                                                           |
 
 ---
 
@@ -93,10 +93,10 @@ The goal was not just "make the tables work" but to build something a government
 
 ## 🛡️ Integrity & Cascading Rules
 
-| Rule | Where | Why |
-| ---- | ----- | --- |
-| `ON DELETE CASCADE` | `Migration_History` → `Person` | If a citizen is removed from the census, their migration logs go with them. No orphaned records. |
-| `ON DELETE SET NULL` | `Census_Staff.supervisor_id` | If a supervisor leaves, their enumerators stay in the system and become temporarily unassigned. |
+| Rule                 | Where                          | Why                                                                                              |
+| -------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ON DELETE CASCADE`  | `Migration_History` → `Person` | If a citizen is removed from the census, their migration logs go with them. No orphaned records. |
+| `ON DELETE SET NULL` | `Census_Staff.supervisor_id`   | If a supervisor leaves, their enumerators stay in the system and become temporarily unassigned.  |
 
 ---
 
@@ -129,8 +129,8 @@ Multi-table joins are wrapped in views (`Citizen_Record`, `Highly_Educated_Perso
 #### 1. Clone the repository
 
 ```bash
-git clone https://github.com/sharjeel7911/pakistan-census-database-design.git
-cd pakistan-census-database-design
+git clone https://github.com/sharjeel7911/mardum-shumari.git
+cd mardum-shumari
 ```
 
 #### 2. Create the database and tables
@@ -209,19 +209,18 @@ FROM Person;
 
 ## 👥 Team
 
-| Member | Roll No | Role |
-| ------ | ------- | ---- |
-| Azma | L1F24BSCS0674 | Sub-queries, correlated queries, aggregate functions |
-| Sarmad | L1F24BSCS0716 | Multi-table joins, views |
-| Sharjeel | L1F24BSCS0506 | ERD, Schema, data insertion, documentation |
-| Zakia | L1F24BSCS0587 | Sub-queries, correlated queries, aggregate functions |
+| Member   | Roll No       | Role                                                 |
+| -------- | ------------- | ---------------------------------------------------- |
+| Azma     | L1F24BSCS0674 | Sub-queries, correlated queries, aggregate functions |
+| Sarmad   | L1F24BSCS0716 | Multi-table joins, views                             |
+| Sharjeel | L1F24BSCS0506 | ERD, Schema, data insertion, documentation           |
+| Zakia    | L1F24BSCS0587 | Sub-queries, correlated queries, aggregate functions |
 
 ---
 
 ## 📄 License
 
 This project was built for academic purposes.It is open source and available under the [MIT License](https://github.com/sharjeel7911/pakistan-census-database-design/blob/main/LICENSE).
-
 
 ---
 
