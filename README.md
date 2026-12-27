@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🇵🇰 مردم شماری
+# مردم شماری
 
 A relational database for storing and analyzing national census data, from provinces all the way down to individual citizens, built in **MySQL**.
 
