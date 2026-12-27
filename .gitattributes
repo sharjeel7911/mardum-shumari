@@ -1,0 +1,2 @@
+src/**/*.sql linguist-detectable=true
+src/**/*.sql linguist-language=SQL
